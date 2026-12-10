@@ -13,5 +13,5 @@
 ## Acceptance and delivery
 - [x] Independently review code, skill behavior, and full diff.
 - [x] Run acceptance tests and resolve findings.
-- [ ] Commit, push, and open a PR against main.
-- [ ] Report results and deployment limits.
+- [x] Commit, push, and open a PR against main: #4.
+- [x] Report results and deployment limits in report.md and the PR description.

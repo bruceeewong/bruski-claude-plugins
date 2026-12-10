@@ -1,14 +1,17 @@
 # Shared skill distribution — Report
 
-**Status**: In Progress (implementation and independent acceptance complete; PR pending)
+**Status**: Complete
 **Created**: 2026-12-10
 **Last Updated**: 2026-12-10
+**Completed**: 2026-12-10
+**Pull Request**: https://github.com/sizhewang25/bruski-claude-plugins/pull/4
 
 ## Summary
 
 Plan written for Claude Code implementation and independent Codex acceptance.
-Claude Code (Opus 5.5, high) implemented the plan; changes are uncommitted for
-Codex review.
+Claude Code (Opus 5.5, high) implemented the plan. Codex independently reviewed,
+tested and hardened the implementation, then opened PR #4 against upstream main
+from bruceeewong's fork. The PR remains open for review.
 
 ## Findings
 
@@ -113,9 +116,9 @@ The PDF and upstream Todoist skills are unchanged from main.
 
 Implementation is complete and the local tests pass. No real skill installs,
 scheduler activation, agent configuration changes or authentication occurred;
-all tests use temporary homes and local remotes. Independent acceptance passed.
-Commit and PR delivery are next. Rollout to devices and live scheduler activation
-are outside this PR's acceptance scope.
+all tests use temporary homes and local remotes. Independent acceptance passed,
+and PR #4 delivers the implementation and plan. Rollout to devices and live
+scheduler activation are outside this PR's acceptance scope. The PR was not merged.
 
 Known limits:
 - `skill-sync.py` needs POSIX file locking, so it runs on macOS and Linux only.
