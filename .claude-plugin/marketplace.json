@@ -50,6 +50,15 @@
       "skills": [
         "./skills/md-to-pdf"
       ]
+    },
+    {
+      "name": "writing",
+      "description": "Writing skills: collaborate with the author to turn ideas, dictated notes, or drafts into clear, evidence-backed writing in their own voice.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/collaborative-writing"
+      ]
     }
   ]
 }
