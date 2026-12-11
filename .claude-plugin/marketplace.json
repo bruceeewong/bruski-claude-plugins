@@ -50,6 +50,15 @@
       "skills": [
         "./skills/md-to-pdf"
       ]
+    },
+    {
+      "name": "projects",
+      "description": "Project schedule skills: keep a multi-project Gantt in an Obsidian vault (Dataview + Mermaid moving-window charts), cascade delays through dependencies, review what's due or overdue, and sync dated items with Todoist. Requires the Dataview plugin with JavaScript queries enabled, and python3.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/project-gantt"
+      ]
     }
   ]
 }
