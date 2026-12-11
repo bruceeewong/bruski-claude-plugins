@@ -13,6 +13,16 @@
 //   hideDone  hide completed tasks (default false)
 //   table     also list the tasks under the chart (default true)
 //   title     chart title (default "Next N days")
+//   order     "importance" (default): projects with a main note are listed by its
+//             importance (5 first), ties and projects without one by earliest task;
+//             "start": by earliest task only
+//   statuses  project statuses to draw, e.g. ["active", "planned"] (default: every
+//             status except "archived"). Projects without a main note are always drawn.
+//
+// Project main note: a note named exactly like the project (the heading above its
+// tasks, or project::) whose properties include status and/or importance, e.g.
+// AERONET.md with `status: active` and `importance: 4`. Its importance is shown
+// after the section name as ★4.
 //
 // Task line format (any note):
 //   - [ ] Name [start:: 2026-12-08] [due:: 2026-12-20]       start + inclusive end date
@@ -31,6 +41,8 @@ const cfg = {
   source: opt.source ?? "",
   hideDone: opt.hideDone === true,
   table: opt.table !== false,
+  order: opt.order === "start" ? "start" : "importance",
+  statuses: Array.isArray(opt.statuses) ? opt.statuses.map(s => String(s).toLowerCase()) : null,
 };
 
 // ---- whole-day helpers (timezone-safe: everything is a UTC day number) ----
@@ -130,8 +142,27 @@ const resolve = (it, stack = new Set()) => {
 };
 items.forEach(it => resolve(it));
 
+// ---- project main notes (status, importance) ----
+const projInfo = new Map();
+const infoFor = name => {
+  if (!projInfo.has(name)) {
+    const p = dv.page(name);
+    const has = p && (p.status != null || p.importance != null);
+    projInfo.set(name, has ? {
+      status: p.status != null && p.status !== "" ? String(p.status).toLowerCase() : null,
+      importance: num(p.importance, null),
+    } : null);
+  }
+  return projInfo.get(name);
+};
+const showProject = name => {
+  const info = infoFor(name);
+  if (!info || !info.status) return true;
+  return cfg.statuses ? cfg.statuses.includes(info.status) : info.status !== "archived";
+};
+
 const problems = items.filter(it => it.error);
-const ok = items.filter(it => !it.error && !(cfg.hideDone && it.done));
+const ok = items.filter(it => !it.error && !(cfg.hideDone && it.done) && showProject(it.project));
 const inWindow = ok.filter(it => it.milestone
   ? it.start >= winStart && it.start < winEnd
   : it.start < winEnd && it.end > winStart);
@@ -170,8 +201,14 @@ for (const it of [...inWindow].sort((a, b) => a.start - b.start)) {
   if (!projects.has(it.project)) projects.set(it.project, []);
   projects.get(it.project).push(it);
 }
-for (const [project, list] of projects) {
-  lines.push(`  section ${project}`);
+const sections = [...projects.entries()];   // already in order of earliest task
+if (cfg.order === "importance") {
+  const imp = name => infoFor(name)?.importance ?? 0;   // no main note or no importance: last
+  sections.sort((a, b) => imp(b[0]) - imp(a[0]));   // stable: ties keep start order
+}
+for (const [project, list] of sections) {
+  const importance = infoFor(project)?.importance;
+  lines.push(`  section ${project}${importance != null ? ` ★${importance}` : ""}`);
   for (const it of list) {
     const tags = [];
     if (it.milestone) tags.push("milestone");
