@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: delay-cascade
+expected_outcome: |
+  flight_phase definition fix ends 2026-12-19 (dur 12d or due 2026-12-19); BOS SDR receiver setup keeps after:: aero2 and gets start:: 2026-12-22 so it runs 2026-12-22 to 2027-01-04; no other task lines change; the reply reports old and new dates.
+context:
+  scaffold_script: place-files.sh
