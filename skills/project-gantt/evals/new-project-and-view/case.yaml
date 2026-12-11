@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-project-and-view
+expected_outcome: |
+  Schedule Tasks.md gains a Smart Glasses Job Hunt heading with Resume refresh (start 2026-12-15, 7 days), Portfolio demo chained after it for 14 days, and an Applications open milestone on 2027-01-15; ids are unique; Project Schedule.md gains a dataviewjs view calling scripts/gantt-window with days 14; existing lines are untouched.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: week-review-and-what-if
+expected_outcome: |
+  An answer listing the tasks active or starting in the next two weeks by project with correct dates, saying nothing is overdue, and stating that a one-week slip of Model & evaluation moves Paper draft and the Submission milestone from 2027-01-12 to 2027-01-19. The schedule files are unchanged.
+context:
+  scaffold_script: place-files.sh
