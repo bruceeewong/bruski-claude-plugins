@@ -1,0 +1,1 @@
+QUIC is a transport protocol that runs over UDP and builds TLS 1.3 into its handshake, so a new connection usually needs one round trip. Streams are multiplexed without head-of-line blocking between them.

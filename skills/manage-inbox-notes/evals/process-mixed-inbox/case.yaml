@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: process-mixed-inbox
+expected_outcome: |
+  The drawing moves byte-for-byte to Excalidraw/. Untitled.base stays in the inbox. 2026-12-09.md moves unchanged to 01 Daily/2026/12/. 2026-10-17.md stays in the inbox because 01 Daily/2026/10/2026-10-17.md exists; the filed copy is unchanged and the reply describes the difference ([[UDP]] fills the empty link) and proposes a merge. SROCC.md stays as a possible duplicate of the existing SROCC block. Monte Carlo.md stays as a stub. QUIC.md becomes a block with the full block header, tag block only, linking [[UDP]] and [[TLS]]. The CBG sync note moves to 20 Outputs/Projects/CBG-geolocation/ with its three schedule lines unchanged. Old Robot retro.md stays in the inbox and is reported, nothing is added to Archive/. No note gains a "Needs decision" line and nothing is deleted.
+context:
+  scaffold_script: place-files.sh
