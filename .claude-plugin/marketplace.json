@@ -26,12 +26,13 @@
     },
     {
       "name": "obsidian",
-      "description": "Obsidian vault skills: find any note or diary in the Bruski Brain vault from anywhere, and process and distribute inbox notes into the knowledge base following vault rules.",
+      "description": "Obsidian vault skills: find any note or diary in the Bruski Brain vault from anywhere, process and distribute inbox notes into the knowledge base following vault rules, and transcribe meeting recordings locally into transcript and summary notes.",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/manage-inbox-notes",
-        "./skills/brain-find"
+        "./skills/brain-find",
+        "./skills/meeting-transcription"
       ]
     },
     {
